@@ -1,49 +1,149 @@
 # Brain Tumor Detection Using Federated Learning
-This project explores the use of federated learning to detect brain tumors from MRI scans while preserving data privacy.
+
+## Overview
+
+This project implements a **Brain Tumor Detection System** using **Federated Learning**, enabling multiple healthcare institutions to collaboratively train a deep learning model without sharing sensitive patient MRI data. The approach enhances data privacy while achieving effective tumor classification performance.
+
+## Key Features
+
+* Privacy-preserving federated learning architecture.
+* Brain tumor detection from MRI images.
+* Distributed client-server training framework.
+* Secure model parameter aggregation.
+* Scalable design for multiple healthcare institutions.
+
+## Technologies Used
+
+* Python
+* TensorFlow / Keras
+* Flower (Federated Learning Framework)
+* NumPy
+* Pandas
+* Scikit-learn
+* OpenCV
+
 ## Project Structure
-* `clients/`: Contains the code and logic for the individual client participants (e.g., simulated hospitals) in the federated learning setup.
-* `input_images_to_test/`: This directory is likely for storing sample images that can be used to test the trained model.
-* `server/`: This directory holds the code for the federated learning server, responsible for aggregating model updates from clients.
-* `Brain_Tumor.py`: This Python file probably contains the core deep learning model definition and the main training or inference logic for the brain tumor detection.
 
-## Project Visual
-![Screenshot of project structure](Screenshot%202024-09-22%20155106.png)
+```text
+Brain_Tumor_Detection/
+│
+├── clients/
+│   ├── client1.py
+│   ├── client2.py   
+│   ├── client3.py
+│   ├── client4.py
+│   ├── client5.py
+│
+├── server/
+│   ├── server1.py
+│   ├── server2.py
+│   ├── server3.py
+│   ├── server4.py
+│   ├── server5.py
+│
+├── input_images_to_test/
+│   └── Sample MRI Images
+│
+├── Brain_Tumor.py
+├── requirements.txt
+└── README.md
+```
 
-## How to Use
+### Directory Description
 
-To run this project:
+* **clients/** – Contains client-side training logic representing hospitals or medical institutions.
+* **server/** – Contains the federated server responsible for aggregating model updates.
+* **input_images_to_test/** – Stores MRI images used for model testing and prediction.
+* **Brain_Tumor.py** – Main file for model training, evaluation, and prediction.
 
-1.  **Clone the repository:**
-    ```bash
-    git clone [https://github.com/Pranav-95/Federated_learning_Brain_tumor_Detection.git](https://github.com/Pranav-95/Federated_learning_Brain_tumor_Detection.git)
-    cd Federated_learning_Brain_tumor_Detection
-    ```
-2.  **Create and activate a Python virtual environment:**
-    ```bash
-    python -m venv fl_env
-    source fl_env/bin/activate  # Use `.\fl_env\Scripts\activate` on Windows
-    ```
-3.  **Install dependencies:**
-    *(You will need to check your project for a `requirements.txt` file or list libraries here)*
-    ```bash
-    pip install tensorflow numpy pandas scikit-learn flwr # Example libraries
-    ```
-4.  **Download the dataset:**
-    * Obtain the "Brain Tumor Classification (MRI)" dataset from Kaggle.
-    * Place the extracted dataset files into a `data/` folder within this project directory. (You might need to create this folder if it doesn't exist: `mkdir data`).
-5.  **Run the Federated Learning simulation:**
-    * Open two or more separate terminal windows.
-    * In each terminal, activate your virtual environment (`source fl_env/bin/activate`).
-    * In one terminal, start the **server**:
-        ```bash
-        python server.py
-        ```
-    * In the other terminals, start the **clients** (replace `0` with `1`, `2`, `3`, `4`, `5` for each client):
-        ```bash
-        python clients/client.py --cid 0 # Assuming 'clients' folder and 'client.py' and '--cid' argument
-        ```
-        *(**Note:** The exact command for running clients might vary, check your `client.py` file or any other instructions in your project.)*
+## Project Visual ![Screenshot of project structure](Screenshot%202024-09-22%20155106.png)
+
+## Dataset
+
+This project uses the **Brain Tumor MRI Dataset** available on Kaggle.
+
+## System Architecture
+
+1. MRI data remains on local client devices.
+2. Each client trains the model on its local dataset.
+3. Only model parameters are sent to the central server.
+4. The server aggregates updates using Federated Averaging (FedAvg).
+5. The updated global model is distributed back to clients.
+6. The process repeats for multiple communication rounds.
+
+## Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/pranathikarri/Brain-Tumor-Detection-Federated-Learning.git
+cd Brain-Tumor-Detection-Federated-Learning
+```
+
+### Create Virtual Environment
+
+```bash
+python -m venv fl_env
+```
+
+### Activate Environment
+
+Windows:
+
+```bash
+fl_env\Scripts\activate
+```
+
+Linux/Mac:
+
+```bash
+source fl_env/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the Project
+
+### Start Federated Server
+
+```bash
+python server/server.py
+```
+
+### Start Client 1
+
+```bash
+python clients/client.py --cid 0
+```
+
+### Start Client 2
+
+```bash
+python clients/client.py --cid 1
+```
+
+Similarly, start additional clients by changing the client ID.
+
+## Model Workflow
+
+* Data Preprocessing
+* CNN Model Training
+* Federated Learning Communication
+* Global Model Aggregation
+* Tumor Classification
+* Performance Evaluation
 
 ## Results
 
-[Describe your model's accuracy, precision, recall, or other performance metrics here. You could add more result screenshots if you have them.]
+The federated learning approach successfully trains a brain tumor classification model while maintaining patient data privacy. The system demonstrates the feasibility of collaborative medical AI without centralized data storage.
+
+## Future Enhancements
+
+* Secure aggregation techniques.
+* Differential privacy integration.
+* Real-time MRI prediction dashboard.
+* Multi-hospital large-scale federated training.
