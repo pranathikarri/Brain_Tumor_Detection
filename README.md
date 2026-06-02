@@ -15,12 +15,11 @@ This project implements a **Brain Tumor Detection System** using **Federated Lea
 ## Technologies Used
 
 * Python
-* TensorFlow / Keras
+* TensorFlow 
 * Flower (Federated Learning Framework)
 * NumPy
 * Pandas
 * Scikit-learn
-* OpenCV
 
 ## Project Structure
 
@@ -35,7 +34,7 @@ Brain_Tumor_Detection/
 │   ├── client_5.py
 │
 ├── server/
-│   ├── server1.py
+│   ├── server.py
 │   ├── ...
 │
 ├── input_images_to_test/
