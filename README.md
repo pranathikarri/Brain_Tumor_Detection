@@ -28,18 +28,15 @@ This project implements a **Brain Tumor Detection System** using **Federated Lea
 Brain_Tumor_Detection/
 │
 ├── clients/
-│   ├── client1.py
-│   ├── client2.py   
-│   ├── client3.py
-│   ├── client4.py
-│   ├── client5.py
+│   ├── client_1.py
+│   ├── client_2.py   
+│   ├── client_3.py
+│   ├── client_4.py
+│   ├── client_5.py
 │
 ├── server/
 │   ├── server1.py
-│   ├── server2.py
-│   ├── server3.py
-│   ├── server4.py
-│   ├── server5.py
+│   ├── ...
 │
 ├── input_images_to_test/
 │   └── Sample MRI Images
